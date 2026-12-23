@@ -1,0 +1,18 @@
+#!/bin/sh
+# First boot only: sysupgrade with kept settings carries /etc/shadow over, so never replace a set password.
+[ "$(cat /tmp/sysinfo/board_name)" = "ezwifi,ez311" ] || exit 0
+
+if grep -q '^root::' /etc/shadow; then
+	. /lib/functions/system.sh
+	mac=$(mtd_get_mac_binary art 0x6 | tr -d ':' | tr 'A-F' 'a-f')
+	[ "${#mac}" -eq 12 ] || exit 1
+	printf '%s\n%s\n' "$mac" "$mac" | passwd root || exit 1
+
+	uci -q batch <<-EOF
+		set network.lan.ipaddr='192.168.93.1/24'
+		set system.@system[0].hostname='EZ311'
+		commit network
+		commit system
+	EOF
+fi
+exit 0

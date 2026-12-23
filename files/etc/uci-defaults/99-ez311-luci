@@ -1,0 +1,8 @@
+#!/bin/sh
+# luci-base defaults to the bootstrap theme, which this image leaves out. Fix the setting only when its theme is missing.
+theme=$(uci -q get luci.main.mediaurlbase)
+if [ -z "$theme" ] || [ ! -d "/www$theme" ]; then
+	uci set luci.main.mediaurlbase='/luci-static/footstrap'
+	uci commit luci
+fi
+exit 0

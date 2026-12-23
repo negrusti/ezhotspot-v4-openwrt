@@ -1,0 +1,10 @@
+# USB storage and serial adapters
+kmod-usb-storage kmod-usb-storage-uas kmod-fs-vfat kmod-nls-cp437 kmod-nls-iso8859-1 kmod-nls-utf8 block-mount
+kmod-usb-acm kmod-usb-serial-ch341 kmod-usb-serial-cp210x kmod-usb-serial-ftdi usbutils
+# Bluetooth, with firmware for Realtek RTL8761B adapters
+kmod-bluetooth kmod-btusb bluez-daemon bluez-utils bluez-utils-extra rtl8761b-firmware rtl8761bu-firmware
+# LuCI with only the footstrap theme (the luci and luci-light collections would pull in bootstrap)
+luci-mod-admin-full luci-app-firewall luci-app-package-manager luci-proto-ipv6 luci-proto-ppp luci-theme-footstrap
+rpcd-mod-rrdns uhttpd uhttpd-mod-ubus
+# Repeater and mesh: full wpad for encrypted 802.11s, relayd for repeating an ordinary access point
+-wpad-basic-mbedtls wpad-mbedtls relayd luci-proto-relay
